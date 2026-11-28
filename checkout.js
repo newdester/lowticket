@@ -1,7 +1,7 @@
-// Preencha os dois links HTTPS fornecidos pelo checkout antes de abrir as vendas.
+// Links públicos de pagamento da Mivvo.
 const checkoutLinks = {
-  essencial: '',
-  completo: '',
+  essencial: 'https://app.mivvo.com.br/checkout/01a222fa-c23f-7da0-aa10-a146cc8c000f',
+  completo: 'https://app.mivvo.com.br/checkout/01a222a8-cab3-75d4-b83f-9983717a5bd7',
 };
 
 const upgradeDialog = document.getElementById('upgrade-dialog');

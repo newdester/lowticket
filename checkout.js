@@ -5,9 +5,16 @@ const checkoutLinks = {
 };
 
 const upgradeDialog = document.getElementById('upgrade-dialog');
-document.getElementById('open-upgrade')?.addEventListener('click', () => {
-  upgradeDialog.showModal();
-});
+const upgradeLink = document.getElementById('open-upgrade');
+
+if (upgradeLink && upgradeDialog && typeof upgradeDialog.showModal === 'function') {
+  upgradeLink.setAttribute('aria-haspopup', 'dialog');
+  upgradeLink.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    upgradeDialog.showModal();
+    event.preventDefault();
+  });
+}
 
 document.querySelectorAll('[data-checkout]').forEach((button) => {
   button.addEventListener('click', () => {

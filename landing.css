@@ -3,8 +3,8 @@
   --ink: #171b16;
   --acid: #d2e823;
   --muted: #51584c;
-  --display: 'Dela Gothic One', Impact, sans-serif;
-  --body: 'Space Grotesk', Arial, sans-serif;
+  --display: Impact, 'Arial Black', system-ui, sans-serif;
+  --body: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 }
 section[id], #garantia, #escolha { scroll-margin-top: 24px; }
 .hero { padding-top: clamp(40px, 6vw, 76px); }
@@ -14,6 +14,15 @@ section[id], #garantia, #escolha { scroll-margin-top: 24px; }
 .photo-frame { background: #a4aa9c; }
 .photo-frame::before { display: none; }
 .photo-frame img, .kit-photo img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.photo-frame picture, .kit-photo picture { display: block; width: 100%; height: 100%; }
+.display, .upgrade-page h1, .upgrade-page h2 { font-weight: 900; }
+.business-section { background: #e8edcf; border-top: 2px solid var(--ink); }
+@media (max-width: 680px) {
+  .section { padding-block: 46px; }
+  .hero-actions .btn { width: 100%; }
+  .hero h1 { overflow-wrap: anywhere; }
+  .business-section .step { min-height: auto; }
+}
 @media(min-width: 681px) {
   .bento { grid-template-columns: 1.2fr 1fr; }
   .bento .tile:first-child { grid-row: span 2; }
@@ -53,6 +62,7 @@ section[id], #garantia, #escolha { scroll-margin-top: 24px; }
 .seal span { font-size: .86rem; }
 .upgrade-dialog { box-sizing: border-box; width: min(540px, calc(100% - 36px)); max-height: calc(100% - 36px); overflow: auto; padding: clamp(20px, 5vw, 38px); border: 3px solid var(--ink); background: var(--paper); color: var(--ink); box-shadow: 8px 8px var(--ink); border-radius: 12px; }
 .upgrade-dialog::backdrop { background: #151814ba; }
+.upgrade-dialog:not([open]) { display: none; }
 .upgrade-dialog h2 { font-size: clamp(1.45rem, 5vw, 2.25rem); }
 .upgrade-dialog .btn { width: 100%; }
 .dialog-close { position: absolute; top: 10px; right: 10px; }
